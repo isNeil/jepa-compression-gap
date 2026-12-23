@@ -11,12 +11,12 @@ This note proves [Conjecture 1](https://github.com/jsmy-CTH/predictive-represent
 With the notation and hypotheses of [the original specification](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/Open172.lean), the bound is
 
 $$
-\\|C\\|_F^2 + (\\lambda^2-s^4)\\|R\\|_F^2 + (a\\Delta-2k^2)\\|V\\|_F^2 \\le d\\lambda^2.
+\lVert C\rVert_F^2 + (\lambda^2-s^4)\lVert R\rVert_F^2 + (a\Delta-2k^2)\lVert V\rVert_F^2 \le d\lambda^2.
 $$
 
-Taking the smaller coefficient gives the conjectured positive gap. The earlier estimate in Theorem 4.2 gives a residual coefficient of $\\lambda^2-2s^4$, which is nonpositive throughout the range of the conjecture. The new coefficient stays positive down to the strict threshold $\\lambda>s^2$.
+Taking the smaller coefficient gives the conjectured positive gap. The earlier estimate in Theorem 4.2 gives a residual coefficient of $\lambda^2-2s^4$, which is nonpositive throughout the range of the conjecture. The new coefficient stays positive down to the strict threshold $\lambda>s^2$.
 
-**Why the threshold is sharp.** Take $d=1$, $U=V=0$, $R=1$ and $H=s^2$. The residual coefficient can be at most $\\lambda^2-s^4$. This witness concerns arbitrary matrix contractions. Sharpness for realizable Gaussian encoders and optimality of the second coefficient remain separate questions.
+**Why the threshold is sharp.** Take $d=1$, $U=V=0$, $R=1$ and $H=s^2$. The residual coefficient can be at most $\lambda^2-s^4$. This witness concerns arbitrary matrix contractions. Sharpness for realizable Gaussian encoders and optimality of the second coefficient remain separate questions.
 
 **Proof idea.** The symmetric and skew parts of a general contraction need not commute. The proof tracks the resulting mixed term by using the norm bounds for both the contraction and its transpose. A completion of squares then controls the full expression without a simultaneous diagonalization assumption.
 
