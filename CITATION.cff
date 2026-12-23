@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "This research draft is under review. Identify the commit when referencing a specific version."
+title: "A Sharp Dimension-Free Compression Gap for Predictive Representations"
+authors:
+  - family-names: Wang
+    given-names: Neil
+repository-code: "https://github.com/isNeil/jepa-compression-gap"
