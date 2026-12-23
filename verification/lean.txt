@@ -12,10 +12,14 @@ Proof.op1 : CompressionGap
 'Proof.op1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 Compiling Sharpness
-'Proof.residual_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Proof.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof.optimal_gap {a b c s r : ℝ} (hyp : strip a b c s) :
+  (∀ (d : ℕ), 0 < d → uniformBound a b c s r d) ↔
+    r ≤ min (top a b c ^ 2 - s ^ 4) (a * gap a b c - 2 * ((b + c) / 2) ^ 2)
 'Proof.op1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proof.residual_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proof.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.linear_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.penalties_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.optimal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Verified.

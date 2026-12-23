@@ -1,10 +1,10 @@
 # A Sharp Dimension-Free Compression Gap for Predictive Representations
 
-**Neil Wang** · Technical note · v1.0 · December 2026 · [DOI 10.5281/zenodo.25551831](https://doi.org/10.5281/zenodo.25551831)
+**Neil Wang** · Preprint · v1.0 · December 2026 · [DOI 10.5281/zenodo.25551831](https://doi.org/10.5281/zenodo.25551831)
 
 [Read the proof (4-page PDF)](paper/compression_gap.pdf) · [Lean theorem](lean/CompressionGap.lean) · [Sharpness](lean/Sharpness.lean) · [Verification log](verification/lean.txt)
 
-This note proves [Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md) of Tianhao Chen’s [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28). It gives an explicit penalty for leaving the preferred subspace, uniform over all positive dimensions and all allowed residual contractions.
+This note proves [Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md) of Tianhao Chen’s [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28). It determines the **largest possible dimension-independent gap** and the complete range of valid penalties for the two blocks.
 
 ## Result
 
@@ -14,9 +14,20 @@ $$
 \lVert C\rVert_F^2 + (\lambda^2-s^4)\lVert R\rVert_F^2 + (a\Delta-2k^2)\lVert V\rVert_F^2 \le d\lambda^2.
 $$
 
-Taking the smaller coefficient gives the conjectured positive gap. The earlier estimate in Theorem 4.2 gives a residual coefficient of $\lambda^2-2s^4$, which is nonpositive throughout the range of the conjecture. The new coefficient stays positive down to the strict threshold $\lambda>s^2$.
+Both coefficients are simultaneously attainable and individually optimal. For fixed parameters in the conjecture, the largest common coefficient on the sum of the two energies is
 
-**Why the threshold is sharp.** Take $d=1$, $U=V=0$, $R=1$ and $H=s^2$. The residual coefficient can be at most $\lambda^2-s^4$. This witness concerns arbitrary matrix contractions. Sharpness for realizable Gaussian encoders and optimality of the second coefficient remain separate questions.
+$$
+\delta_*=\min\{\lambda^2-s^4,\ a\Delta-2k^2\}.
+$$
+
+The earlier estimate in Chen’s Theorem 4.2 gives a residual coefficient of $\lambda^2-2s^4$, nonpositive throughout the range of the conjecture. The sharp coefficient stays positive down to the strict threshold $\lambda>s^2$.
+
+**Why two dimensions suffice to establish optimality.**
+
+- In dimension one, take $U=V=0$, $R=1$ and $H=s^2$. This isolates the residual energy and forces its coefficient to be at most $\lambda^2-s^4$.
+- In dimension two, take $U=E_{11}$, $V=E_{12}$ and $R=H=0$, where $E_{ij}$ denotes a matrix unit. The compression has diagonal entries $\lambda,\mu$ and off-diagonal entries $k,-k$. The unit energy in $V$ then forces its coefficient to be at most $\lambda^2-\mu^2-2k^2=a\Delta-2k^2$.
+
+Each witness forces its ceiling regardless of the other coefficient. The proof works in every dimension, so these two examples determine the exact uniform constant. Section 4 gives admissible parameters for which each branch is the smaller one.
 
 **Proof idea.** The symmetric and skew parts of a general contraction need not commute. The proof tracks the resulting mixed term by using the norm bounds for both the contraction and its transpose. A completion of squares then controls the full expression without a simultaneous diagonalization assumption.
 
@@ -29,7 +40,7 @@ bash lean/setup.sh
 bash lean/verify.sh
 ```
 
-Setup downloads Chen’s unmodified statement at revision `f194db5e445718a02d89e164c0434bbf58a406f0`, verifies its SHA-256 digest and fetches the pinned dependencies. The proof uses Lean 4.24.0. Verification builds the local modules in a fresh temporary directory with warnings treated as errors. It checks the exact target type and the axiom list of each result. A successful run ends with `Verified.`
+Setup downloads Chen’s unmodified statement at revision `f194db5e445718a02d89e164c0434bbf58a406f0`, verifies its SHA-256 digest and fetches the pinned dependencies. The proof uses Lean 4.24.0. Verification builds the local modules in a fresh temporary directory with warnings treated as errors. It checks the target types of the conjecture and the optimal-gap equivalence, then audits the axiom lists. Use the script for verification since the Lake configuration only manages dependencies. A successful run ends with `Verified.`
 
 | Declaration | Scope |
 |---|---|
@@ -37,12 +48,15 @@ Setup downloads Chen’s unmodified statement at revision `f194db5e445718a02d89e
 | [`Proof.bound`](lean/Bounds.lean) | Nonnegativity of the completed squares |
 | [`Proof.sharp`, `Proof.op1`](lean/CompressionGap.lean) | Two penalties and the original `Open172.CompressionGap` |
 | [`Proof.residual_ceiling`, `Proof.threshold`](lean/Sharpness.lean) | Optimal residual coefficient and necessary threshold |
+| [`Proof.linear_ceiling`](lean/Sharpness.lean) | Two-dimensional witness for the second coefficient |
+| [`Proof.penalties_iff`](lean/Sharpness.lean) | Necessary and sufficient conditions on both coefficients |
+| [`Proof.optimal_gap`](lean/Sharpness.lean) | Original uniform bound holds exactly when the common coefficient is at most the minimum above |
 
-The four final declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The verification covers the matrix result. The Gaussian application uses Chen’s reduction on page 28. The second conjecture, `Open172.JointPrice`, is outside the scope of this note.
+The seven audited declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. Lean covers the full matrix result. The padding observation and numerical examples are checked separately. The Gaussian application uses Chen’s reduction on page 28, outside this formalization. The witnesses establish optimality for arbitrary allowed contractions. They do not establish optimality for realizable Gaussian encoders. The second conjecture, `Open172.JointPrice`, is outside the scope of this note.
 
 ## Supporting files
 
-- Run `python3 verification/check_certificate.py` for exact rational checks of the identities and equality cases. These examples use only the Python standard library.
+- Run `python3 verification/check_certificate.py` for exact rational checks of the identities, both parameter examples and equality cases, including the block extension through dimension six. These examples use only the Python standard library.
 - The checked-in algebra proof can be regenerated with `(cd lean && python3 gen.py)`. Python is optional for Lean verification.
 - Run `tectonic paper/compression_gap.tex` to rebuild the [manuscript](paper/compression_gap.tex).
 

@@ -1,47 +1,46 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
-\definecolor{ink}{HTML}{123449}
-\definecolor{accent}{HTML}{096B69}
-\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={A Sharp Dimension-Free Compression Gap for Predictive Representations},pdfauthor={Neil Wang}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\textcolor{accent}{\textsf{NEIL WANG}}}
-\fancyhead[R]{\small\textcolor{ink}{\textsf{COMPRESSION GAP}}}
-\fancyfoot[C]{\small\thepage}
-\newtheorem*{result}{Theorem}
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks,pdfauthor={Neil Wang},pdftitle={A Sharp Dimension-Free Compression Gap for Predictive Representations}]{hyperref}
+\newtheorem{result}{Theorem}
+\newtheorem{corollary}[result]{Corollary}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\sq}[1]{\lVert #1\rVert_F^2}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\T}{^{\mathsf T}}
-\newcommand{\sectionhead}[1]{\section*{\color{ink}#1}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\title[A sharp dimension-free compression gap]{A Sharp Dimension-Free Compression Gap\\for Predictive Representations}
+\author{Neil Wang}
+\date{December 2026}
+\keywords{Predictive representations, matrix compression, sharp inequalities, Lean}
+\thanks{\href{https://doi.org/10.5281/zenodo.25551831}{doi:10.5281/zenodo.25551831}. \textcopyright\ 2026 Neil Wang. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 \begin{document}
-\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\textcopyright\ 2026 Neil Wang \quad
-\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\fancyfoot[C]{\small\thepage}}
-\thispagestyle{first}
-{\color{accent}\sffamily\small TECHNICAL NOTE \quad / \quad DECEMBER 2026}\par
-\vspace{5pt}
-{\color{ink}\LARGE\bfseries A Sharp Dimension-Free Compression Gap\\[3pt] for Predictive Representations\par}
-\vspace{5pt}
-{\large Neil Wang}\hfill{\small\href{https://doi.org/10.5281/zenodo.25551831}{doi:10.5281/zenodo.25551831}}\par
-\vspace{6pt}
-\textbf{Abstract.} We prove Conjecture 1 of Chen [1] by bounding two contributions to
-the loss of a compressed matrix. The coefficient of the residual energy improves
-from $\lambda^2-2s^4$ to $\lambda^2-s^4$ and is sharp for arbitrary residual
-contractions. A direct completion of squares uses both a contraction and its
-transpose to control the mixed term. The argument does not require the
-contraction to be normal. The matrix theorem and the sharpness witness are
-formalized in Lean 4 against the original specification [2].
+\begin{abstract}
+We determine the largest dimension-independent gap in Chen's first
+conjecture on predictive representations. For arbitrary residual contractions
+we improve the residual penalty from $\lambda^2-2s^4$ to $\lambda^2-s^4$
+while retaining the penalty on the second linear block. Examples in dimensions
+one and two show that each coefficient is optimal, even if the other is reduced.
+Their minimum is therefore the exact common gap. The proof uses a contraction
+and its transpose to control the mixed term without assuming normality.
+We verify the bound, both ceilings and the optimal common gap in Lean~4.
+\end{abstract}
+\maketitle
+\section{Introduction and main result}
+When a predictive objective uses the same encoder at two time steps,
+how much does it cost to move features outside the leading linear subspace?
+In a stationary Gaussian model, Chen~\cite[Theorem~4.2]{chen} bounds the
+excess loss by a weighted sum of two energies. One weight becomes
+nonpositive throughout the regime of Conjecture~1~\cite[p.~28]{chen}.
+We prove the matrix inequality posed there and determine the full set
+of admissible dimension-independent penalties.
 
-\sectionhead{1\quad Statement}
+
 Let $0<c<b$, $a\ge c$ and $0\le s<1$. Define
 \[
  D=\sqrt{a^2+(b-c)^2},\quad
  \lambda=\frac{a+D}{2},\quad\mu=\frac{a-D}{2},\quad k=\frac{b+c}{2}.
 \]
-Use the parameter range of [2], where $D$ is written $\Delta$:
+Use the parameter range of~\cite{spec}, where $D$ is written $\Delta$:
 \begin{equation}
  \left\|\begin{pmatrix}a&b\\-c&0\end{pmatrix}\right\|_{\rm op}\le s,\qquad
  aD>2k^2,\qquad s^2<\lambda\le \sqrt{2}\,s^2. \label{eq:strip}
@@ -54,21 +53,28 @@ The compression in the conjecture is
 \[
  C=\lambda U\T U+\mu V\T V+k(U\T V-V\T U)+R\T H R .
 \]
-\begin{result}
-For every such choice of matrices,
+\begin{result}\label{thm:main}
+For fixed parameters satisfying \eqref{eq:strip}, set
+$r_R=\lambda^2-s^4$ and $r_V=aD-2k^2$. Then
 \begin{equation}
- \boxed{\sq C+(\lambda^2-s^4)\sq R+(aD-2k^2)\sq V\ \le\ d\lambda^2.}
- \label{eq:main}
+ \sq C+r_R\sq R+r_V\sq V\le d\lambda^2. \label{eq:main}
 \end{equation}
+Replacing $(r_R,r_V)$ by $(\alpha,\beta)\in\mathbb R^2$ preserves the bound
+for all positive dimensions and admissible matrices if and only if
+$\alpha\le r_R$ and $\beta\le r_V$.
 \end{result}
-Taking $\delta=\min\{\lambda^2-s^4,aD-2k^2\}>0$ proves the conjecture
-in every dimension with the same constant. At the upper edge of
-\eqref{eq:strip} the earlier residual coefficient is zero, and below it the
-coefficient is negative. Equation~\eqref{eq:main} penalizes both energies strictly
-throughout this range.
 
-\newpage
-\sectionhead{2\quad Separating the mixed term}
+\begin{corollary}\label{cor:optimal}
+The largest constant multiplying $\sq R+\sq V$ uniformly over all
+positive dimensions is
+\[
+ \delta_*=\min\{\lambda^2-s^4,\ aD-2k^2\}>0.
+\]
+\end{corollary}
+Indeed, take $\alpha=\beta$ in Theorem~\ref{thm:main}. We prove
+\eqref{eq:main} in Sections~2--3 and the two ceilings in Section~4.
+
+\section{Separating the mixed term}
 Write $\ip X Y=\tr(X\T Y)$ for the Frobenius inner product, and
 $[X,Y]=XY-YX$. Split $H=A+B$ with $A\T=A$, $B\T=-B$. Introduce
 \[
@@ -117,8 +123,8 @@ $\sq U+\sq V+\sq R=d$. Substitution gives
 The last term has no fixed sign. Two different identities will each account
 for half of it.
 
-\newpage
-\sectionhead{3\quad A certificate for arbitrary contractions}
+
+\section{A certificate for arbitrary contractions}
 \textbf{The projection identity.}
 Let $W$ be the vertical stack of $2kV,0,BR$. Expanding
 $\sq{(I-P)W}=\sq W-\sq{Q\T W}$ gives
@@ -159,54 +165,90 @@ Eliminate $g$ from \eqref{eq:dec} using \eqref{eq:corr}. Group $x,y,z$ to obtain
 \end{align*}
 By \eqref{eq:strip}, $D^2\ge aD>2k^2$ and $D>k>0$. Thus $J,u,v$ and
 all terms on the right are nonnegative. Since $D>0$, this proves
-\eqref{eq:main}. \hfill$\square$
+\eqref{eq:main}. \hfill\qedsymbol
 
-\newpage
-\sectionhead{4\quad Sharpness and scope}
-Take $d=1$, $U=V=0$, $R=1$ and $H=s^2$. These matrices satisfy the
-constraints, and $C=s^2$. Any common penalty $r$ satisfying
-$\sq C+r(\sq V+\sq R)\le d\lambda^2$ must therefore obey
+
+\section{Sharpness and scope}
+Let $\alpha,\beta$ be the coefficients on $\sq R,\sq V$, respectively.
+Nonnegativity of both squared norms proves sufficiency directly from
+\eqref{eq:main}. To prove necessity, choose matrices that isolate one
+coefficient at a time.
+
+\textbf{Residual energy.}
+For $d=1$, take $U=V=0$, $R=1$ and $H=s^2$. Then $C=s^2$,
+so $s^4+\alpha\le\lambda^2$. This forces $\alpha\le r_R$ regardless
+of $\beta$. In particular, for nonnegative $\lambda$ a positive common
+gap requires $\lambda>s^2$.
+
+\textbf{Second linear block.}
+The skew term vanishes in dimension one. In dimension two take
 \[
- r\le\lambda^2-s^4.
+ U=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad R=H=0.
 \]
-The same witness attains equality in \eqref{eq:main}, so its residual
-coefficient cannot increase, even if the coefficient on $V$ changes.
-For nonnegative $\lambda$, the strict condition $\lambda>s^2$ is necessary
-for a positive uniform gap. The witness does not determine the optimal
-coefficient on $V$ or the optimal common gap when the smaller coefficient
-is $aD-2k^2$.
+Now $U\T U+V\T V=I_2$ and $\sq V=1$. The two off-diagonal
+entries contribute $2k^2$ to the squared norm:
+\[
+ C=\begin{pmatrix}\lambda&k\\-k&\mu\end{pmatrix},\qquad
+ \beta\le 2\lambda^2-\sq C=\lambda^2-\mu^2-2k^2=r_V .
+\]
+Both witnesses attain equality in \eqref{eq:main}. This proves necessity
+and completes Theorem~\ref{thm:main}.\hfill\qedsymbol
+
+The second witness also works in every dimension $d>2$ by taking
+$U\oplus I_{d-2}$ and $V\oplus 0_{d-2}$, with $R=H=0$ of the enlarged
+size. The identity block preserves the constraint and contributes
+$(d-2)\lambda^2$ to the score.
+
+\textbf{Both branches occur.}
+The following two parameter choices have $D=1/2$. The smaller penalty
+changes between them:
+\[
+\begin{array}{c|cc|c}
+(a,b,c,s)&r_R&r_V&\delta_*\\\hline
+(2/5,2/5,1/10,13/20)&3839/160000&3/40&r_R\\
+(3/10,9/20,1/20,11/20)&10959/160000&1/40&r_V
+\end{array}
+\]
+In each row, $s^2I-T_0\T T_0$ has positive leading principal minors,
+where $T_0$ is the matrix in \eqref{eq:strip}. The other conditions in
+\eqref{eq:strip} follow by substitution.
 
 \textbf{Consequence for the Gaussian model.}
-In the reduction in [1, p.~28], the two rotated linear blocks give $U,V$,
+In the reduction in~\cite[p.~28]{chen}, the two rotated linear blocks give $U,V$,
 and the orthogonal remainder has coefficient matrix $R$ in a basis for its
 span, padded with zeros. The lag operator on this remainder compresses
 to an $H$ of norm at most $s^2$. Thus a code attaining $d\lambda^2$ must
 have $R=V=0$, leaving an orthogonal change of coordinates in the leading
-block. This extends the optimizer characterization used in [1, Theorem~4.2
-and Corollary~4.3] into \eqref{eq:strip} under the same probabilistic
-assumptions. The abstract sharpness witness need not arise in that model.
+block. This extends the optimizer characterization used in~\cite[Theorem~4.2 and Corollary~4.3]{chen} into \eqref{eq:strip} under the same probabilistic
+assumptions. Sharpness for the abstract matrix problem does not by itself establish
+sharpness for Gaussian encoders.
 
-\sectionhead{5\quad Verification and provenance}
-The Lean proof targets Chen's original definition [2] in Lean 4.24.0.
-The following map connects the calculations to the declarations in
-namespace \texttt{Proof}.
+\section{Verification and provenance}
+The Lean proof targets Chen's original definition~\cite{spec} in Lean 4.24.0.
+The declarations below belong to the namespace \texttt{Proof}.
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \textbf{Declaration} & \textbf{Result}\\[3pt]
 \texttt{decompose}, \texttt{correction} & Equations \eqref{eq:dec} and \eqref{eq:corr}\\
 \texttt{finish}, \texttt{bound} & Completion of squares and nonnegativity\\
 \texttt{sharp}, \texttt{op1} & Two penalties and the uniform gap\\
-\texttt{residual\_ceiling}, \texttt{threshold} & Dimension-one sharpness witness
+\texttt{residual\_ceiling}, \texttt{threshold} & Residual witness and strict threshold\\
+\texttt{linear\_ceiling} & Two-dimensional witness\\
+\texttt{penalties\_iff}, \texttt{optimal\_gap} & Feasible coefficients and optimal gap
 \end{tabular}
 \end{center}
-The Gaussian reduction is outside the formalization. AI assistants
+The formal proof uses only the witnesses in dimensions one and two.
+The padding observation, numerical examples and Gaussian application
+are outside the formalization. AI assistants
 contributed to proof discovery, alternative derivations, Lean formalization,
 verification scripts and drafting. This technical note has not undergone
 external peer review.
 
-\textbf{References}\par
-[1] Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf}{\emph{What Does a Predictive Objective Select?}} Learning by Prediction,
+\begin{thebibliography}{9}
+\bibitem{chen} Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf}{\emph{What Does a Predictive Objective Select?}} Learning by Prediction,
 Paper I, 2026. Section 4 and Conjecture 1, p.~28.\par
-[2] Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/Open172.lean}{\texttt{Open172.lean}}, v1. Revision
+\bibitem{spec} Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/Open172.lean}{\texttt{Open172.lean}}, v1. Revision
 \texttt{f194db5e4457}.
+\end{thebibliography}
 \end{document}

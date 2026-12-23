@@ -15,13 +15,22 @@ done
 cat > "$build/Audit.lean" <<'LEAN'
 import Sharpness
 example : Open172.CompressionGap := Proof.op1
+open Open172
+example {a b c s r : ℝ} (hyp : strip a b c s) :
+    (∀ d : ℕ, 0 < d → uniformBound a b c s r d) ↔
+    r ≤ min ((top a b c)^2 - s^4) (a*gap a b c - 2*((b+c)/2)^2) :=
+  Proof.optimal_gap hyp
+#check Proof.optimal_gap
 #print axioms Proof.op1
 #print axioms Proof.sharp
 #print axioms Proof.residual_ceiling
 #print axioms Proof.threshold
+#print axioms Proof.linear_ceiling
+#print axioms Proof.penalties_iff
+#print axioms Proof.optimal_gap
 LEAN
 lean -j1 -DwarningAsError=true "$build/Audit.lean" | tee "$build/report"
-for thm in op1 sharp residual_ceiling threshold; do
+for thm in op1 sharp residual_ceiling threshold linear_ceiling penalties_iff optimal_gap; do
   grep -Fxq "'Proof.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/report"
 done
 echo "Verified."

@@ -10,4 +10,4 @@ if [[ ! -e "$spec" ]]; then
   mv "$tmp" "$spec"
 fi
 echo "544e07d93b3ad457d0e765005e9c604242499581eaf86f43f736fc10f423d76b  $spec" | shasum -a 256 -c -
-lake exe cache get Mathlib.Probability.Distributions.Gaussian.Real Mathlib.MeasureTheory.Constructions.Pi Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Data.Matrix.Mul Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.Positivity
+lake exe cache get Mathlib.Probability.Distributions.Gaussian.Real Mathlib.MeasureTheory.Constructions.Pi Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Data.Matrix.Mul Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.Positivity Mathlib.Tactic.FinCases

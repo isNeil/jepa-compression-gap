@@ -93,6 +93,34 @@ def check(d, Q, H):
     return E
 
 
+def check_sharpness():
+    """Verify the two strip examples and the equality witnesses in Section 4."""
+    cases = [
+        (R(2,5), R(2,5), R(1,10), R(13,20), R(3839,160000), R(3,40)),
+        (R(3,10), R(9,20), R(1,20), R(11,20), R(10959,160000), R(1,40)),
+    ]
+    for index, (a,b,c,s,residual,linear) in enumerate(cases):
+        assert 0 < c < b and a >= c and 0 <= s < 1
+        first = s*s-a*a-c*c
+        assert first > 0 and first*(s*s-b*b) > (a*b)**2
+        D = R(1,2)
+        assert D**2 == a*a+(b-c)**2
+        l, m, k = (a+D)/2, (a-D)/2, (b+c)/2
+        assert s*s < l and l*l <= 2*s**4 and 2*k*k < a*D
+        assert l*l-s**4 == residual and a*D-2*k*k == linear
+        assert (residual < linear) if index == 0 else (linear < residual)
+        for d in range(2, 7):
+            # Extend U by an identity block and V by zeros.
+            U, V = identity(d), scale(0, identity(d))
+            U[1][1], V[0][1] = R(0), R(1)
+            uu, vv, uv = (mul(transpose(U), U), mul(transpose(V), V),
+                          mul(transpose(U), V))
+            assert add(uu, vv) == identity(d) and sq(V) == 1
+            C = add(add(scale(l, uu), scale(m, vv)), scale(k, sub(uv, transpose(uv))))
+            assert sq(C) == (d-1)*l*l + m*m + 2*k*k
+            assert sq(C) + linear == d*l*l
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so assertions are enabled")
@@ -105,4 +133,6 @@ if __name__ == "__main__":
             diag = [[R(rng.randint(0, 9), 25)*x for x in row] for row in eye]
             H = mul(mul(orthogonal(d), diag), orthogonal(d))
             check(d, [row[:d] for row in orthogonal(3*d)], H)
-    print("Passed 24 rational contraction cases and 6 residual equality cases.")
+    check_sharpness()
+    print("Passed 24 contraction cases, 6 residual witnesses, both strip examples "
+          "and 10 linear witnesses (dimensions 2 to 6).")
