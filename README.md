@@ -1,6 +1,6 @@
 # A Sharp Dimension-Free Compression Gap for Predictive Representations
 
-**Neil Wang** · [Paper (PDF)](paper/compression_gap.pdf) · [Lean proof](lean/CompressionGap.lean) · [Zenodo](https://doi.org/10.5281/zenodo.25551831)
+**Neil Wang** · [PDF](paper/compression_gap.pdf) · [Lean proof](lean/CompressionGap.lean) · [Zenodo](https://doi.org/10.5281/zenodo.25551831)
 
 We prove [Tianhao Chen’s Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and determine the exact dimension-free compression gap.
 
