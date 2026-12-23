@@ -1,0 +1,13 @@
+theorem decompose (l m k h : ℝ) (U V R A B : Mat d)
+    (hu : Uᵀ*U = 1-Vᵀ*V-Rᵀ*R) (ha : Aᵀ = A) (hb : Bᵀ = -B) :
+    4*(l^2*trace (1 : Mat d) - n (cost l m k U V R A B) - (l^2-h)*n R -
+    (l^2-m^2-2*k^2)*n V) =
+    2*slack h R A B + other l m k U V R A B +
+    4*(n (left l U R A)+n (left m V R A)) +
+    2*(n (-(V*Rᵀ*B))+n (-(U*Rᵀ*B))) - 8*k*mix U V R B := by
+---
+theorem correction (l m h : ℝ) (U V R A B : Mat d)
+    (hu : Uᵀ*U = 1-Vᵀ*V-Rᵀ*R) (ha : Aᵀ = A) (hb : Bᵀ = -B) :
+    extra h U V R A B = slack h R A B +
+    4*(ip (left l U R A) (-(V*Rᵀ*B)) + ip (left m V R A) (-(U*Rᵀ*B))) -
+    4*(l-m)*mix U V R B := by

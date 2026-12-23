@@ -7,3 +7,6 @@ __pycache__/
 *.aux
 *.log
 *.synctex.gz
+
+lean/Open172.lean
+lean/.check.*/

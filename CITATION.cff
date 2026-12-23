@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "This research draft is under review. Identify the commit when referencing a specific version."
+message: "Please cite this technical note and include the revision you used."
 title: "A Sharp Dimension-Free Compression Gap for Predictive Representations"
 authors:
   - family-names: Wang

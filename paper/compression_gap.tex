@@ -1,0 +1,209 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123449}
+\definecolor{accent}{HTML}{096B69}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={A Sharp Dimension-Free Compression Gap for Predictive Representations},pdfauthor={Neil Wang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{\textsf{NEIL WANG}}}
+\fancyhead[R]{\small\textcolor{ink}{\textsf{COMPRESSION GAP}}}
+\fancyfoot[C]{\small\thepage}
+\newtheorem*{result}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sq}[1]{\lVert #1\rVert_F^2}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\sectionhead}[1]{\section*{\color{ink}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{accent}\sffamily\small TECHNICAL NOTE \quad / \quad DECEMBER 2026}\par
+\vspace{5pt}
+{\color{ink}\LARGE\bfseries A Sharp Dimension-Free Compression Gap\\[3pt] for Predictive Representations\par}
+\vspace{5pt}
+{\large Neil Wang}\par
+\vspace{6pt}
+\textbf{Abstract.} We prove Conjecture 1 of Chen [1] by bounding two contributions to
+the loss of a compressed matrix. The coefficient of the residual energy improves
+from $\lambda^2-2s^4$ to $\lambda^2-s^4$ and is sharp for arbitrary residual
+contractions. A direct completion of squares uses both a contraction and its
+transpose to control the mixed term. The argument does not require the
+contraction to be normal. The matrix theorem and the sharpness witness are
+formalized in Lean 4 against the original specification [2].
+
+\sectionhead{1\quad Statement}
+Let $0<c<b$, $a\ge c$ and $0\le s<1$. Define
+\[
+ D=\sqrt{a^2+(b-c)^2},\quad
+ \lambda=\frac{a+D}{2},\quad\mu=\frac{a-D}{2},\quad k=\frac{b+c}{2}.
+\]
+Use the parameter range of [2], where $D$ is written $\Delta$:
+\begin{equation}
+ \left\|\begin{pmatrix}a&b\\-c&0\end{pmatrix}\right\|_{\rm op}\le s,\qquad
+ aD>2k^2,\qquad s^2<\lambda\le \sqrt{2}\,s^2. \label{eq:strip}
+\end{equation}
+For any integer $d\ge1$, take real $d\times d$ matrices $U,V,R,H$ satisfying
+\[
+ U\T U+V\T V+R\T R=I,\qquad \|H\|_{\rm op}\le s^2.
+\]
+The compression in the conjecture is
+\[
+ C=\lambda U\T U+\mu V\T V+k(U\T V-V\T U)+R\T H R .
+\]
+\begin{result}
+For every such choice of matrices,
+\begin{equation}
+ \boxed{\sq C+(\lambda^2-s^4)\sq R+(aD-2k^2)\sq V\ \le\ d\lambda^2.}
+ \label{eq:main}
+\end{equation}
+\end{result}
+Taking $\delta=\min\{\lambda^2-s^4,aD-2k^2\}>0$ proves the conjecture
+in every dimension with the same constant. At the upper edge of
+\eqref{eq:strip} the earlier residual coefficient is zero, and below it the
+coefficient is negative. Equation~\eqref{eq:main} penalizes both energies strictly
+throughout this range.
+
+\newpage
+\sectionhead{2\quad Separating the mixed term}
+Write $\ip X Y=\tr(X\T Y)$ for the Frobenius inner product, and
+$[X,Y]=XY-YX$. Split $H=A+B$ with $A\T=A$, $B\T=-B$. Introduce
+\[
+ Q=\begin{pmatrix}U\\V\\R\end{pmatrix},\quad
+ S=RR\T,\quad T=UV\T,\quad K=U\T V,\quad X=UR\T,\quad Y=VR\T .
+\]
+Then $Q\T Q=I$. Define
+\[
+ L=\lambda X-XA,\quad N=\mu Y-YA,\quad F=-YB,\quad G=-XB,
+ \qquad g=\ip{RK}{BR}.
+\]
+Put $x=\sq L+\sq N$, $y=\sq F+\sq G$. For any $Z$ let
+\[
+ p(Z)=s^4\sq Z-\sq{HZ},\qquad q(Z)=s^4\sq Z-\sq{H\T Z}.
+\]
+Both are nonnegative by the operator norm bound. Set $u=p(R)+q(R)$.
+The quantity to prove nonnegative is
+\[
+ E=d\lambda^2-\sq C-(\lambda^2-s^4)\sq R-(aD-2k^2)\sq V .
+\]
+
+\textbf{Symmetric part.}
+Write $M=\operatorname{diag}(\lambda I,\mu I,A)$ and $P=QQ\T$.
+The symmetric part of $C$ is $Q\T M Q$. Since $P^2=P$,
+\begin{align*}
+ \sq{MQ}-\sq{Q\T M Q}
+ &=\tfrac12\sq{[M,P]}\\
+ &=D^2\sq T+x+\tfrac12\sq{[S,A]} .
+\end{align*}
+The first equality follows by expanding the trace of the commutator square.
+The three upper off-diagonal blocks of $[M,P]$ are $DT,L,N$.
+
+\textbf{Skew part.}
+The remaining part of $C$ is $k(K-K\T)+R\T B R$. Cyclicity gives
+$\tr K^2=\tr T^2$, so its squared norm is
+\[
+ 2k^2(\sq K+\sq T)-k^2\sq{T+T\T}+4kg+\sq{R\T B R}.
+\]
+The symmetric and skew parts are orthogonal. Use
+$u/2=s^4\sq R-\sq{AR}-\sq{BR}$, $\lambda^2-\mu^2=aD$ and
+$\sq U+\sq V+\sq R=d$. Substitution gives
+\begin{align}
+ E={}&u/2+(D^2-2k^2)\sq T+k^2\sq{T+T\T}+x+\tfrac12\sq{[S,A]}\notag\\
+ &+2k^2(\sq V-\sq K)+\sq{BR}-\sq{R\T BR}-4kg . \label{eq:split}
+\end{align}
+The last term has no fixed sign. Two different identities will each account
+for half of it.
+
+\newpage
+\sectionhead{3\quad A certificate for arbitrary contractions}
+\textbf{The projection identity.}
+Let $W$ be the vertical stack of $2kV,0,BR$. Expanding
+$\sq{(I-P)W}=\sq W-\sq{Q\T W}$ gives
+\[
+ \sq{(I-P)W}=4k^2(\sq V-\sq K)+\sq{BR}-\sq{R\T BR}-4kg .
+\]
+Also $X\T X+Y\T Y=S-S^2$. Consequently,
+\[
+ \sq{BR}-\sq{R\T BR}=y+\tfrac12\sq{[S,B]} .
+\]
+Indeed $y=\tr(B\T(S-S^2)B)$, and the difference is
+$\tr(B\T S^2B)-\tr(B\T SBS)$ since $B\T=-B$.
+Combining these two identities with \eqref{eq:split} yields
+\begin{align}
+ 4E &=2u+J+4x+2y-8kg,\label{eq:dec}\\
+ J &=4(D^2-2k^2)\sq T+4k^2\sq{T+T\T}+2\sq{(I-P)W}\notag\\
+   &\hspace{15mm}+2\sq{[S,A]}+\sq{[S,B]} .\notag
+\end{align}
+
+\textbf{The correction for noncommuting parts.}
+Put $z=\ip L F+\ip N G$ and
+\[
+ v=p(X\T+Y\T)+q(X\T-Y\T)+p(S)+q(S).
+\]
+Expanding $z$ and using $g=\tr(XBY\T)$ gives
+$z-Dg=-\tr(X[A,B]Y\T)$. Expanding $v$, the unmixed terms sum to $u$
+because $X\T X+Y\T Y+S^2=S$. The mixed terms give
+\begin{equation}
+ v-u=-2\tr\big(X(H\T H-HH\T)Y\T\big)=4(z-Dg). \label{eq:corr}
+\end{equation}
+Here $H\T H-HH\T=2[A,B]$. This step retains the entire commutator.
+
+\textbf{Completion of squares.}
+Eliminate $g$ from \eqref{eq:dec} using \eqref{eq:corr}. Group $x,y,z$ to obtain
+\begin{align*}
+ 4D^2 E={}&D^2J+2D(D-k)u+2Dkv\\
+ &+2\sq{DF-2kL}+2\sq{DG-2kN}+4(D^2-2k^2)x .
+\end{align*}
+By \eqref{eq:strip}, $D^2\ge aD>2k^2$ and $D>k>0$. Thus $J,u,v$ and
+all terms on the right are nonnegative. Since $D>0$, this proves
+\eqref{eq:main}. \hfill$\square$
+
+\newpage
+\sectionhead{4\quad Sharpness and scope}
+Take $d=1$, $U=V=0$, $R=1$ and $H=s^2$. These matrices satisfy the
+constraints, and $C=s^2$. Any common penalty $r$ satisfying
+$\sq C+r(\sq V+\sq R)\le d\lambda^2$ must therefore obey
+\[
+ r\le\lambda^2-s^4.
+\]
+The same witness attains equality in \eqref{eq:main}, so its residual
+coefficient cannot increase, even if the coefficient on $V$ changes.
+For nonnegative $\lambda$, the strict condition $\lambda>s^2$ is necessary
+for a positive uniform gap. The witness does not determine the optimal
+coefficient on $V$ or the optimal common gap when the smaller coefficient
+is $aD-2k^2$.
+
+\textbf{Consequence for the Gaussian model.}
+In the reduction in [1, p.~28], the two rotated linear blocks give $U,V$,
+and the orthogonal remainder has coefficient matrix $R$ in a basis for its
+span, padded with zeros. The lag operator on this remainder compresses
+to an $H$ of norm at most $s^2$. Thus a code attaining $d\lambda^2$ must
+have $R=V=0$, leaving an orthogonal change of coordinates in the leading
+block. This extends the optimizer characterization used in [1, Theorem~4.2
+and Corollary~4.3] into \eqref{eq:strip} under the same probabilistic
+assumptions. The abstract sharpness witness need not arise in that model.
+
+\sectionhead{5\quad Verification and provenance}
+The Lean proof targets Chen's original definition [2] in Lean 4.24.0.
+The following map connects the calculations to the declarations in
+namespace \texttt{Proof}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textbf{Declaration} & \textbf{Result}\\[3pt]
+\texttt{decompose}, \texttt{correction} & Equations \eqref{eq:dec} and \eqref{eq:corr}\\
+\texttt{finish}, \texttt{bound} & Completion of squares and nonnegativity\\
+\texttt{sharp}, \texttt{op1} & Two penalties and the uniform gap\\
+\texttt{residual\_ceiling}, \texttt{threshold} & Dimension-one sharpness witness
+\end{tabular}
+\end{center}
+The Gaussian reduction is outside the formalization. AI assistants
+contributed to proof discovery, alternative derivations, Lean formalization,
+verification scripts and drafting. This technical note has not undergone
+external peer review.
+
+\textbf{References}\par
+[1] Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf}{\emph{What Does a Predictive Objective Select?}} Learning by Prediction,
+Paper I, 2026. Section 4 and Conjecture 1, p.~28.\par
+[2] Tianhao Chen. \href{https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/Open172.lean}{\texttt{Open172.lean}}, v1. Revision
+\texttt{f194db5e4457}.
+\end{document}

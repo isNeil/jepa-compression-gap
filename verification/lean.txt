@@ -1,0 +1,21 @@
+Open172.lean: OK
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Compiling Open172
+Open172.CompressionGap : Prop
+Open172.JointPrice : Prop
+'Open172.CompressionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open172.JointPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Algebra
+Compiling Bounds
+Compiling CompressionGap
+Proof.op1 : CompressionGap
+'Proof.op1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Sharpness
+'Proof.residual_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.op1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.residual_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proof.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified.

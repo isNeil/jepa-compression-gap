@@ -1,0 +1,28 @@
+import Open172
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+
+open Matrix Open172
+namespace Proof
+noncomputable section
+set_option maxHeartbeats 12000000
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+variable {d : ℕ}
+def n (X : Mat d) := trace (Xᵀ * X)
+def loss (h : ℝ) (M Z : Mat d) := h*n Z - n (M*Z)
+def ip (X Y : Mat d) := trace (Xᵀ * Y)
+def cost (l m k : ℝ) (U V R A B : Mat d) :=
+  l • (Uᵀ * U) + m • (Vᵀ * V) + k • (Uᵀ * V - Vᵀ * U) + Rᵀ * ((A+B)*R)
+def slack (h : ℝ) (R A B : Mat d) := loss h (A+B) R + loss h (A-B) R
+def extra (h : ℝ) (U V R A B : Mat d) :=
+  loss h (A+B) (R*Uᵀ + R*Vᵀ) + loss h (A-B) (R*Uᵀ - R*Vᵀ) +
+  loss h (A+B) (R*Rᵀ) + loss h (A-B) (R*Rᵀ)
+def proj (k : ℝ) (U V R B : Mat d) :=
+  let Z := (2*k) • (Uᵀ*V) + Rᵀ*B*R
+  n ((2*k) • V - U*Z) + n (V*Z) + n (B*R-R*Z)
+def other (l m k : ℝ) (U V R A B : Mat d) :=
+  4*((l-m)^2-2*k^2)*n (U*Vᵀ) + 4*k^2*n (U*Vᵀ+V*Uᵀ) + 2*proj k U V R B +
+  2*n (R*Rᵀ*A-A*R*Rᵀ) + n (R*Rᵀ*B-B*R*Rᵀ)
+def left (l : ℝ) (U R A : Mat d) := l • (U*Rᵀ) - U*Rᵀ*A
+def mix (U V R B : Mat d) := ip (R*Uᵀ*V) (B*R)
