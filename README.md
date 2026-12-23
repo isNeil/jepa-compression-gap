@@ -1,10 +1,8 @@
 # A Sharp Dimension-Free Compression Gap for Predictive Representations
 
-**Neil Wang** · Preprint · v1.0 · December 2026 · [DOI 10.5281/zenodo.25551831](https://doi.org/10.5281/zenodo.25551831)
+**Neil Wang** · [Paper (PDF)](paper/compression_gap.pdf) · [Lean proof](lean/CompressionGap.lean) · [Zenodo](https://doi.org/10.5281/zenodo.25551831)
 
-[Read the proof (4-page PDF)](paper/compression_gap.pdf) · [Lean theorem](lean/CompressionGap.lean) · [Sharpness](lean/Sharpness.lean) · [Verification log](verification/lean.txt)
-
-This note proves [Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md) of Tianhao Chen’s [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28). It determines the **largest possible dimension-independent gap** and the complete range of valid penalties for the two blocks.
+We prove [Tianhao Chen’s Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and determine the exact dimension-free compression gap.
 
 ## Result
 
@@ -40,7 +38,7 @@ bash lean/setup.sh
 bash lean/verify.sh
 ```
 
-Setup downloads Chen’s unmodified statement at revision `f194db5e445718a02d89e164c0434bbf58a406f0`, verifies its SHA-256 digest and fetches the pinned dependencies. The proof uses Lean 4.24.0. Verification builds the local modules in a fresh temporary directory with warnings treated as errors. It checks the target types of the conjecture and the optimal-gap equivalence, then audits the axiom lists. Use the script for verification since the Lake configuration only manages dependencies. A successful run ends with `Verified.`
+Setup downloads Chen’s unmodified statement at revision `f194db5e445718a02d89e164c0434bbf58a406f0`, verifies its SHA-256 digest and fetches the pinned dependencies. The proof uses Lean 4.24.0. Verification builds the local modules in a fresh temporary directory with warnings treated as errors. It checks the target types of the conjecture and the optimal-gap equivalence, then audits the axiom lists. Use the script for verification since the Lake configuration only manages dependencies. A successful run ends with `Verified.` See the [verification log](verification/lean.txt).
 
 | Declaration | Scope |
 |---|---|
@@ -62,7 +60,7 @@ The seven audited declarations depend only on `propext`, `Classical.choice` and 
 
 ## Attribution and status
 
-Tianhao Chen posed the conjecture and supplied the formal statement. AI assistants contributed to proof discovery, alternative derivations, Lean formalization, verification scripts and writing. This note has not undergone external peer review. For reproducible references, cite the revision used according to [CITATION.cff](CITATION.cff).
+Tianhao Chen posed the conjecture in [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and supplied the [formal specification](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md). AI assistants contributed to proof discovery, alternative derivations, Lean formalization, verification scripts and writing. This note has not undergone external peer review. For reproducible references, cite the revision used according to [CITATION.cff](CITATION.cff).
 
 ## Licenses
 
