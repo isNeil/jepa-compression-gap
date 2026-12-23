@@ -49,3 +49,7 @@ The four final declarations depend only on `propext`, `Classical.choice` and `Qu
 ## Attribution and status
 
 Tianhao Chen posed the conjecture and supplied the formal statement. AI assistants contributed to proof discovery, alternative derivations, Lean formalization, verification scripts and writing. This note has not undergone external peer review. For reproducible references, cite the revision used according to [CITATION.cff](CITATION.cff).
+
+## Licenses
+
+Copyright © 2026 Neil Wang. The manuscript and documentation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original Lean proofs and scripts use [MIT](LICENSES/MIT.txt). See the [license guide](LICENSE.md) for file coverage and third-party materials.
