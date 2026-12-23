@@ -5,3 +5,5 @@ authors:
   - family-names: Wang
     given-names: Neil
 repository-code: "https://github.com/isNeil/jepa-compression-gap"
+doi: "10.5281/zenodo.25551831"
+version: "1.0"

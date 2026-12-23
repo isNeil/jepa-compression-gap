@@ -1,6 +1,6 @@
 # A Sharp Dimension-Free Compression Gap for Predictive Representations
 
-**Neil Wang** · Technical note · December 2026
+**Neil Wang** · Technical note · v1.0 · December 2026 · [DOI 10.5281/zenodo.25551831](https://doi.org/10.5281/zenodo.25551831)
 
 [Read the proof (4-page PDF)](paper/compression_gap.pdf) · [Lean theorem](lean/CompressionGap.lean) · [Sharpness](lean/Sharpness.lean) · [Verification log](verification/lean.txt)
 
