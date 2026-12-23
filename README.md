@@ -1,8 +1,8 @@
 # A Sharp Dimension-Free Compression Gap for Predictive Representations
 
-**Neil Wang** · [PDF](paper/compression_gap.pdf) · [Lean proof](lean/CompressionGap.lean) · [Zenodo](https://doi.org/10.5281/zenodo.25551831)
+**Neil Wang** · [PDF](paper/compression_gap.pdf) · [Lean proof](lean/CompressionGap.lean)
 
-We prove [Tianhao Chen’s Conjecture 1](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and determine the exact dimension-free compression gap.
+We prove [Tianhao Chen’s compression gap conjecture](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and determine the exact dimension-free compression gap.
 
 ## Result
 
@@ -60,7 +60,13 @@ The seven audited declarations depend only on `propext`, `Classical.choice` and 
 
 ## Attribution and status
 
-Tianhao Chen posed the conjecture in [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and supplied the [formal specification](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md). AI assistants contributed to proof discovery, alternative derivations, Lean formalization, verification scripts and writing. This note has not undergone external peer review. For reproducible references, cite the revision used according to [CITATION.cff](CITATION.cff).
+Tianhao Chen posed the conjecture in [*What Does a Predictive Objective Select?*](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/papers/I/paper.pdf#page=28) and supplied the [formal specification](https://github.com/jsmy-CTH/predictive-representations/blob/f194db5e445718a02d89e164c0434bbf58a406f0/questions/SPEC.md). AI assistants contributed to proof discovery, alternative derivations, Lean formalization, verification scripts and writing. This note has not undergone external peer review.
+
+## Citation
+
+Neil Wang (2026). *A Sharp Dimension-Free Compression Gap for Predictive Representations*. [Zenodo](https://doi.org/10.5281/zenodo.25551831).
+
+For a specific code revision, include the commit hash. See [CITATION.cff](CITATION.cff).
 
 ## Licenses
 
